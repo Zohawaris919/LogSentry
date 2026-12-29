@@ -1,6 +1,20 @@
 
 import re
+import argparse
 
+# Set up command-line argument parser
+parser = argparse.ArgumentParser(
+    description="Analyse authentication log files."
+)
+
+parser.add_argument(
+    "logfile",
+    help="Path to the authentication log file"
+)
+
+args = parser.parse_args()
+
+# Regex pattern for extracting log information
 pattern = (
     r"(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) "
     r"user=(?P<username>\w+) "
@@ -8,11 +22,13 @@ pattern = (
     r"status=(?P<status>SUCCESS|FAILED)"
 )
 
+# Create list and counters
 records = []
 malformed = 0
 
 try:
-    with open("sample_auth.log", "r") as file:
+    # Open the file supplied through the terminal
+    with open(args.logfile, "r") as file:
 
         for line in file:
             match = re.fullmatch(pattern, line.strip())
@@ -22,6 +38,7 @@ try:
             else:
                 malformed += 1
 
+    # Count successful and failed logins
     successful = 0
     failed = 0
 
@@ -31,6 +48,7 @@ try:
         elif record["status"] == "FAILED":
             failed += 1
 
+    # Display summary
     print("\n--- Login Summary ---")
     print("Total valid records:", len(records))
     print("Successful logins:", successful)
@@ -38,5 +56,4 @@ try:
     print("Malformed lines:", malformed)
 
 except FileNotFoundError:
-    print("Error: sample_auth.log was not found.")
-    print("Please make sure the log file is in the project folder.")
+    print(f"Error: File '{args.logfile}' was not found.")
