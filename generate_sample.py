@@ -24,7 +24,7 @@ with open("sample_auth.log", "w") as file:
         timestamp = start_time + timedelta(minutes=i)
         username = random.choice(users)
         ip = random.choice(ips)
-        status = random.choice(["SUCCESS", "FAILED"])
+        status = "FAILED" if i % 3 == 0 else "SUCCESS"
 
         log_line = (
             f"{timestamp.strftime('%Y-%m-%d %H:%M:%S')} "
@@ -32,5 +32,9 @@ with open("sample_auth.log", "w") as file:
         )
 
         file.write(log_line)
+            # Add malformed entries for testing
+    file.write("INVALID LOG ENTRY\n")
+    file.write("2026-12-29 user=bob\n")
+    file.write("This is not a valid authentication record\n")
 
 print("60 sample login records generated successfully!")

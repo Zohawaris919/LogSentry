@@ -8,35 +8,35 @@ pattern = (
     r"status=(?P<status>SUCCESS|FAILED)"
 )
 
-
-# Create lists and counters
 records = []
 malformed = 0
 
-# Read the log file
-with open("sample_auth.log", "r") as file:
+try:
+    with open("sample_auth.log", "r") as file:
 
-    for line in file:
-        match = re.fullmatch(pattern, line.strip())
+        for line in file:
+            match = re.fullmatch(pattern, line.strip())
 
-        if match:
-            records.append(match.groupdict())
-        else:
-            malformed += 1
+            if match:
+                records.append(match.groupdict())
+            else:
+                malformed += 1
 
-# Count successful and failed logins
-successful = 0
-failed = 0
+    successful = 0
+    failed = 0
 
-for record in records:
-    if record["status"] == "SUCCESS":
-        successful += 1
-    elif record["status"] == "FAILED":
-        failed += 1
+    for record in records:
+        if record["status"] == "SUCCESS":
+            successful += 1
+        elif record["status"] == "FAILED":
+            failed += 1
 
-# Display summary
-print("\n--- Login Summary ---")
-print("Total valid records:", len(records))
-print("Successful logins:", successful)
-print("Failed logins:", failed)
-print("Malformed lines:", malformed)
+    print("\n--- Login Summary ---")
+    print("Total valid records:", len(records))
+    print("Successful logins:", successful)
+    print("Failed logins:", failed)
+    print("Malformed lines:", malformed)
+
+except FileNotFoundError:
+    print("Error: sample_auth.log was not found.")
+    print("Please make sure the log file is in the project folder.")
