@@ -1,19 +1,69 @@
-# LogSentry
+# LogSentry 🔐
 
-LogSentry is a beginner-friendly Python project that parses sample authentication logs and summarises successful and failed login attempts.
+**A beginner-friendly Python authentication log analyser.**
 
-## Purpose
+LogSentry is a cybersecurity learning project that reads authentication logs, extracts important information, and summarises successful and failed login attempts.
 
-The purpose of this project is to practise reading log files, extracting information with regular expressions, and identifying basic authentication activity.
+## Project Objectives
+
+- Read authentication logs line by line.
+- Extract timestamps, usernames, IP addresses, and login statuses using regular expressions.
+- Store extracted records in Python dictionaries and lists.
+- Count successful and failed login attempts.
+- Detect and skip malformed log entries without crashing.
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `generate_sample.py` | Generates fictional authentication log records. |
+| `sample_auth.log` | Contains generated sample authentication records. |
+| `logsentry.py` | Parses logs and displays a login summary. |
+
+## Technologies Used
+
+- Python 3
+- Regular Expressions (`re`)
+- File Handling
+- Git and GitHub
+
+## Example Output
+
+```text
+--- Login Summary ---
+Total valid records: 60
+Successful logins: 22
+Failed logins: 38
+Malformed lines: 3
+```
+
+*Your login counts may differ because the sample generator selects statuses randomly.*
+
+## How to Run
+
+1. Make sure Python 3 is installed.
+2. Clone this repository.
+3. Open the project folder in your terminal.
+4. Generate sample logs:
+
+```bash
+python generate_sample.py
+```
+
+5. Run the analyser:
+
+```bash
+python logsentry.py
+```
 
 ## Ethical and Legal Notice
 
-This project uses only fictional, generated sample logs.
+This project uses fictional, generated sample authentication logs only.
 
-Scanning, accessing, or attacking systems that you do not own or do not have explicit permission to test is illegal and unethical. This project does not access or analyse any real third-party systems.
+Only analyse systems and logs that you own or have explicit permission to access. Unauthorised access, monitoring, or testing of computer systems may be illegal and unethical.
 
-## Technologies
+## Project Status
 
-- Python 3
-- Regular expressions (`re`)
-- File handling
+**Week 1: Authentication Log Parsing — Completed**
+
+This project is part of my cybersecurity learning journey, focused on developing practical Python and security log-analysis skills.
