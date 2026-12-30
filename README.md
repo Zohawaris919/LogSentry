@@ -67,3 +67,10 @@ Only analyse systems and logs that you own or have explicit permission to access
 **Week 1: Authentication Log Parsing — Completed**
 
 This project is part of my cybersecurity learning journey, focused on developing practical Python and security log-analysis skills.
+## Internship
+
+This project was built during the remote [cybersecurity internship](https://www.skill-me-intern.in/internships/cybersecurity?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe cybersecurity internship](https://img.shields.io/static/v1?label=SkillMe&message=cybersecurity%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=4360)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=4360
