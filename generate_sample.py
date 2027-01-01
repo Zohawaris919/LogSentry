@@ -19,6 +19,7 @@ with open("sample_auth.log", "w") as file:
 
     start_time = datetime(2026, 12, 29, 9, 0, 0)
 
+    # Activity A: Ordinary login activity
     for i in range(60):
 
         timestamp = start_time + timedelta(minutes=i)
@@ -32,9 +33,28 @@ with open("sample_auth.log", "w") as file:
         )
 
         file.write(log_line)
-            # Add malformed entries for testing
+
+    # Activity B: Suspicious repeated failed logins
+    suspicious_ip = "192.168.1.50"
+    suspicious_users = ["alice", "bob", "charlie", "david", "emma"]
+    suspicious_start = datetime(2026, 12, 29, 10, 0, 0)
+
+    for i in range(5):
+
+        timestamp = suspicious_start + timedelta(seconds=i * 30)
+        username = suspicious_users[i]
+        status = "FAILED"
+
+        log_line = (
+            f"{timestamp.strftime('%Y-%m-%d %H:%M:%S')} "
+            f"user={username} ip={suspicious_ip} status={status}\n"
+        )
+
+        file.write(log_line)
+
+    # Add malformed entries for testing
     file.write("INVALID LOG ENTRY\n")
     file.write("2026-12-29 user=bob\n")
     file.write("This is not a valid authentication record\n")
 
-print("60 sample login records generated successfully!")
+print("Sample login records generated successfully!")
