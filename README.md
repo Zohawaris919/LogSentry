@@ -306,84 +306,35 @@ Total valid records: 65
 Successful logins: 40
 Failed logins: 25
 Malformed lines: 3
-
---- Suspicious IP Detection ---
-Detection threshold: 5
-Time window: 2 minutes
-ALERT: 192.168.1.50 generated 5 or more failed logins within 2 minutes.
-
---- Password Spraying Detection ---
-Username threshold: 5
-Time window: 2 minutes
-ALERT: 192.168.1.50 generated failed logins against 5 or more distinct usernames within 2 minutes.
 ```
 
-Note: The sample generator includes five deliberately created failed login attempts from `192.168.1.50`, targeting five different usernames within two minutes.
+*Your login counts may differ because the sample generator selects statuses randomly.*
 
----
+## How to Run
 
-## 10. Skills Demonstrated
+1. Make sure Python 3 is installed.
+2. Clone this repository.
+3. Open the project folder in your terminal.
+4. Generate sample logs:
 
-Through this project, I practiced:
+```bash
+python generate_sample.py
+```
 
-- Python programming.
-- File handling and log analysis.
-- Regular expressions.
-- IP address validation.
-- Datetime manipulation and validation.
-- Dictionaries, lists, Counter and defaultdict.
-- Exception handling.
-- Command-line argument parsing with argparse.
-- Brute-force detection logic.
-- Password-spraying pattern detection.
-- Sliding window algorithms.
-- Automated testing with pytest.
-- Git and GitHub version control.
+5. Run the analyser:
 
----
+```bash
+python logsentry.py
+```
 
-## 11. Project Learning Notes
+## Ethical and Legal Notice
 
-Key concepts to remember:
+This project uses fictional, generated sample authentication logs only.
 
-1. A log parser extracts information; a detection engine applies rules to identify suspicious behavior.
-2. A failed login count alone does not prove an attack.
-3. Time-based detection requires datetime objects.
-4. A sliding window checks activity within a specific time interval.
-5. Brute-force detection focuses on repeated failures.
-6. Password-spraying detection focuses on failures against multiple distinct usernames.
-7. IP validation checks whether an extracted IP address is actually valid.
-8. Exception handling allows malformed records to be skipped without crashing the program.
-9. Automated tests verify both positive and negative detection scenarios.
-10. Detection thresholds are configurable so the rules can be adjusted.
+Only analyse systems and logs that you own or have explicit permission to access. Unauthorised access, monitoring, or testing of computer systems may be illegal and unethical.
 
----
+## Project Status
 
-## 12. Future Improvements
+**Week 1: Authentication Log Parsing — Completed**
 
-Possible improvements:
-
-- Export alerts to a CSV report.
-- Add severity levels to suspicious IP addresses.
-- Detect successful logins after repeated failures.
-- Add tests for invalid IP addresses and timestamps.
-- Separate log parsing into a reusable function.
-- Support larger log files efficiently.
-- Create a simple dashboard for viewing alerts.
-
----
-
-## 13. Ethical Use
-
-This project uses only artificially generated authentication logs, fake usernames, and private IP addresses.
-
-It is intended for educational and defensive cybersecurity purposes.
-
-Never scan, attack, or access systems without explicit authorization.
-
----
-
-**Project:** LogSentry – Authentication Log Analyzer  
-**Language:** Python  
-**Testing Framework:** Pytest  
-**Purpose:** Educational cybersecurity log analysis
+This project is part of my cybersecurity learning journey, focused on developing practical Python and security log-analysis skills.
